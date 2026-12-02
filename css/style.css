@@ -1,31 +1,22 @@
-/* ==========================================================
-   Anime Haven: one shared stylesheet for every page
-   Order: tokens > base > layout > components > sections > pages > responsive
-   ========================================================== */
 
 
-/* ---------- 1. Design tokens: colours, fonts, spacing ---------- */
 :root {
-  /* Brand colours */
-  --ink: #000000;      /* text and main buttons */
-  --paper: #ffffff;    /* page background */
-  --sakura: #ff8fb1;   /* brand pink: badges, accents */
+  --ink: #000000;
+  --paper: #ffffff;
+  --sakura: #ff8fb1;
   --berry: #d93a73;    /* focus ring (never small text: only 4.4:1 on white) */
-  --sun: #ffe45c;      /* "New" badges, highlights */
-  --tone: #cfcfcf;     /* muted text on black, speedlines */
+  --sun: #ffe45c;
+  --tone: #cfcfcf;
 
-  /* Calm tints for a shop layout */
-  --blush: #ffeef3;    /* very light pink section background */
-  --mist: #f4f4f4;     /* light grey panels */
-  --line: #e4e4e4;     /* thin borders */
-  --muted: #5c5c5c;    /* secondary text (6.7:1 on white) */
+  --blush: #ffeef3;
+  --mist: #f4f4f4;
+  --line: #e4e4e4;
+  --muted: #5c5c5c;
 
-  /* Fonts, with fallbacks */
   --font-display: "Dela Gothic One", "Arial Black", sans-serif;
   --font-body: "Zen Maru Gothic", "Trebuchet MS", sans-serif;
   --font-hand: "Kalam", "Comic Sans MS", cursive;
 
-  /* Spacing scale */
   --space-2xs: 0.25rem;
   --space-xs: 0.5rem;
   --space-s: 1rem;
@@ -34,7 +25,6 @@
   --space-xl: 4rem;
   --space-2xl: 6rem;
 
-  /* Corners and shadows */
   --radius-s: 8px;
   --radius-m: 14px;
   --radius-l: 22px;
@@ -43,8 +33,6 @@
   --page-width: 82rem;
 }
 
-
-/* ---------- 2. Base styles ---------- */
 *,
 *::before,
 *::after {
@@ -74,7 +62,6 @@ h3 {
   line-height: 1.15;
 }
 
-/* Big headings use the chunky display font */
 h1,
 h2 {
   font-family: var(--font-display);
@@ -114,7 +101,6 @@ select {
   color: inherit;
 }
 
-/* Visible focus ring for keyboard users on every link, button and input */
 :focus-visible {
   outline: 3px solid var(--berry);
   outline-offset: 3px;
@@ -124,7 +110,6 @@ input::placeholder {
   color: var(--muted);
 }
 
-/* Icons are small inline SVG line drawings that take the text colour */
 .icon {
   width: 1.25rem;
   height: 1.25rem;
@@ -136,7 +121,6 @@ input::placeholder {
   stroke-linejoin: round;
 }
 
-/* Hides text visually, screen readers still read it */
 .visually-hidden {
   position: absolute;
   width: 1px;
@@ -164,10 +148,6 @@ input::placeholder {
   top: var(--space-s);
 }
 
-
-/* ---------- 3. Layout helpers ---------- */
-
-/* Centred column: full width minus a 1rem gutter each side, never wider than --page-width */
 .wrap {
   width: min(100% - 2rem, var(--page-width));
   margin-inline: auto;
@@ -177,13 +157,11 @@ input::placeholder {
   margin-block: var(--space-2xl);
 }
 
-/* Full-width coloured band (the content inside still uses .wrap) */
 .band {
   padding-block: var(--space-xl);
 }
 
 .band-blush {
-  /* Halftone dots, like manga screentone */
   background:
     radial-gradient(rgb(255 143 177 / 0.35) 1.5px, transparent 2px) 0 0 / 14px 14px,
     var(--blush);
@@ -194,7 +172,6 @@ input::placeholder {
   color: var(--paper);
 }
 
-/* Heading on the left, "view all" link on the right */
 .section-head {
   display: flex;
   flex-wrap: wrap;
@@ -214,8 +191,6 @@ input::placeholder {
   white-space: nowrap;
 }
 
-
-/* ---------- 4. Buttons and badges ---------- */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -236,7 +211,6 @@ input::placeholder {
   color: var(--ink);
 }
 
-/* White button with a black border */
 .btn-light {
   background: var(--paper);
   color: var(--ink);
@@ -258,7 +232,6 @@ input::placeholder {
   background: var(--paper);
 }
 
-/* Small "Add to basket" button under each book */
 .btn-add {
   width: 100%;
   margin-top: auto;
@@ -277,7 +250,6 @@ input::placeholder {
   color: var(--paper);
 }
 
-/* Small label, e.g. "New" or "Pre-order" */
 .badge {
   display: inline-block;
   width: fit-content;
@@ -293,9 +265,6 @@ input::placeholder {
 .badge-sakura { background: var(--sakura); color: var(--ink); }
 .badge-ink    { background: var(--ink); color: var(--paper); }
 
-/* "Added ✓" flash: main.js gives the button the class is-added for a moment.
-   The real label turns see-through and the tick is drawn on top, so the
-   button keeps its size and its screen reader text. */
 .js-add {
   position: relative;
 }
@@ -316,7 +285,6 @@ input::placeholder {
   color: #000000;
 }
 
-/* ...and the basket counter in the header bounces */
 .basket-count.is-bumped {
   animation: bump 0.4s ease;
 }
@@ -329,8 +297,6 @@ input::placeholder {
   50% { transform: scale(1.4); }
 }
 
-
-/* ---------- 5. Header: promo bar, logo, search, basket, nav ---------- */
 .promo-bar {
   background: var(--ink);
   color: var(--paper);
@@ -350,11 +316,10 @@ input::placeholder {
 }
 
 .promo-hours {
-  margin-left: auto; /* sits on the right, next to the close button */
+  margin-left: auto;
   color: var(--sun);
 }
 
-/* The × that closes the promo bar. settings.js remembers it was closed. */
 .promo-close {
   display: grid;
   place-items: center;
@@ -374,7 +339,6 @@ input::placeholder {
   display: none;
 }
 
-/* Dark mode button: shows a moon in light mode and a sun in dark mode */
 .theme-toggle {
   display: grid;
   place-items: center;
@@ -429,7 +393,6 @@ input::placeholder {
   font-size: 1.3rem;
 }
 
-/* The search box grows to fill the space between logo and links */
 .search {
   position: relative;
   flex: 1;
@@ -474,7 +437,6 @@ input::placeholder {
   text-decoration-color: var(--sakura);
 }
 
-/* Round counter on the basket link */
 .basket-count {
   display: inline-grid;
   place-items: center;
@@ -486,7 +448,6 @@ input::placeholder {
   font-size: 0.8125rem;
 }
 
-/* Menu button: hidden on big screens, shown in the mobile media query */
 .menu-toggle {
   display: none;
   align-items: center;
@@ -508,7 +469,6 @@ input::placeholder {
   gap: var(--space-l);
 }
 
-/* The slide-in menu's top bar and backdrop only exist on phones */
 .nav-head,
 .nav-backdrop {
   display: none;
@@ -521,16 +481,11 @@ input::placeholder {
   text-decoration: none;
 }
 
-/* Pink bar under the hovered or current nav link */
 .nav-list a:hover,
 .nav-list a[aria-current="page"] {
   box-shadow: inset 0 -4px 0 var(--sakura);
 }
 
-
-/* ---------- 6. Books: real covers made to look like paperbacks ---------- */
-
-/* Wrapper around every cover image. The ::after layer draws the spine crease. */
 .book {
   position: relative;
   display: block;
@@ -560,7 +515,6 @@ input::placeholder {
     transparent 7%);
 }
 
-/* Figures, Blu-ray and merch: a 4:5 product photo instead of a book, no spine crease */
 .book.is-goods {
   aspect-ratio: 4 / 5;
   border-radius: var(--radius-s);
@@ -571,7 +525,6 @@ input::placeholder {
   content: none;
 }
 
-/* Badges and rank numbers sit on top of the cover */
 .book .badge {
   position: absolute;
   top: 0.6rem;
@@ -594,18 +547,16 @@ input::placeholder {
   font-size: 1.25rem;
 }
 
-
-/* ---------- 7. Product rows: a shelf of books that scrolls sideways when it runs out of room ---------- */
 .product-row {
   --columns: 6;
   position: relative; /* keeps hidden screen-reader text inside the scrolling row */
   display: grid;
-  grid-auto-flow: column; /* items go left to right in one row */
+  grid-auto-flow: column;
   grid-auto-columns: calc((100% - (var(--columns) - 1) * var(--space-m)) / var(--columns));
   gap: var(--space-m);
   overflow-x: auto;
   scroll-snap-type: x mandatory;
-  padding-block: var(--space-s); /* room for the book lift and shadows */
+  padding-block: var(--space-s);
 }
 
 .product-row-5 { --columns: 5; }
@@ -625,7 +576,6 @@ input::placeholder {
   text-decoration: none;
 }
 
-/* Hovering or focusing a book lifts it off the shelf */
 .product-link:hover .book,
 .product-link:focus-visible .book {
   transform: translateY(-6px);
@@ -659,8 +609,6 @@ input::placeholder {
   font-size: 0.875rem;
 }
 
-
-/* ---------- 8. Hero: carousel of slides + two photo tiles ---------- */
 /* minmax(0, ...) lets the carousel column shrink; without it, the three
    slides inside would force the column to be three slides wide */
 .hero {
@@ -674,7 +622,6 @@ input::placeholder {
   position: relative;
 }
 
-/* The slides sit in one row. scroll-snap makes each slide stop neatly in the frame. */
 .slides {
   position: relative;
   display: grid;
@@ -684,7 +631,7 @@ input::placeholder {
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   scroll-behavior: smooth;
-  scrollbar-width: none; /* hide the scrollbar, the buttons do the scrolling */
+  scrollbar-width: none;
   border-radius: var(--radius-l);
 }
 
@@ -698,7 +645,6 @@ input::placeholder {
   scroll-snap-align: start;
 }
 
-/* Manga speedlines: thin wedges drawn around one point (behind the books) */
 .slide-blush {
   background:
     repeating-conic-gradient(from 0deg at 75% 50%, rgb(255 143 177 / 0.3) 0deg 2deg, transparent 2deg 9deg),
@@ -754,7 +700,6 @@ input::placeholder {
   margin-top: var(--space-xs);
 }
 
-/* Fan of three covers: all in the same grid cell, then nudged sideways and tilted */
 .fan {
   display: grid;
   place-items: center;
@@ -804,8 +749,6 @@ input::placeholder {
   gap: var(--space-s);
 }
 
-
-/* ---------- 9. Photo tiles (hero and categories) ---------- */
 .tile {
   position: relative;
   display: block;
@@ -830,7 +773,6 @@ input::placeholder {
   transform: scale(1.04);
 }
 
-/* Dark fade at the bottom so the white text is readable on any photo */
 .tile-text {
   position: absolute;
   inset: auto 0 0 0;
@@ -864,8 +806,6 @@ input::placeholder {
   aspect-ratio: 4 / 5;
 }
 
-
-/* ---------- 10. Sofia's picks: portrait + covers with handwritten shelf talkers ---------- */
 .picks {
   display: grid;
   grid-template-columns: 1fr 2.4fr;
@@ -897,7 +837,6 @@ input::placeholder {
   width: 72%;
 }
 
-/* A shelf talker: the little handwritten card shops tape under a book */
 .shelf-talker {
   position: relative;
   margin: var(--space-m) 0 0;
@@ -915,7 +854,6 @@ input::placeholder {
   transform: rotate(1.5deg);
 }
 
-/* Strip of pink tape holding the card up */
 .shelf-talker::before {
   content: "";
   position: absolute;
@@ -927,8 +865,6 @@ input::placeholder {
   transform: rotate(-3deg);
 }
 
-
-/* ---------- 11. Events: cards with photo, date, title ---------- */
 .event-grid {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -963,8 +899,6 @@ input::placeholder {
   text-decoration-color: var(--sakura);
 }
 
-
-/* ---------- 12. Come say hola: info, photo, live map ---------- */
 .visit {
   display: grid;
   grid-template-columns: 1fr 1fr 1.3fr;
@@ -1011,8 +945,6 @@ address {
   object-fit: cover;
 }
 
-
-/* ---------- 13. Newsletter, footer and the basket message ---------- */
 .site-footer {
   margin-top: var(--space-2xl);
 }
@@ -1096,7 +1028,6 @@ address {
   margin: 0;
 }
 
-/* "Added to basket" message, created by main.js, slides up from the bottom */
 .toast {
   position: fixed;
   bottom: var(--space-m);
@@ -1108,7 +1039,7 @@ address {
   color: var(--paper);
   font-weight: 700;
   box-shadow: 0 10px 24px -10px rgb(0 0 0 / 0.6);
-  transform: translate(-50%, calc(100% + 3rem)); /* parked just below the screen */
+  transform: translate(-50%, calc(100% + 3rem));
   transition: transform 0.25s ease;
 }
 
@@ -1116,8 +1047,6 @@ address {
   transform: translate(-50%, 0);
 }
 
-
-/* ---------- 14. New on the shelf: an interactive bookshelf (homepage) ---------- */
 .shelf-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr) 21rem;
@@ -1125,7 +1054,6 @@ address {
   gap: var(--space-l);
 }
 
-/* The shelf scrolls sideways when it runs out of room. The top padding leaves space for a lifted book. */
 .shelf-scroll {
   position: relative;
   overflow-x: auto;
@@ -1134,14 +1062,13 @@ address {
 
 .shelf {
   display: flex;
-  align-items: flex-end; /* books stand on the plank */
+  align-items: flex-end;
   gap: 3px;
   width: max-content;
   padding: 0 var(--space-s);
-  border-bottom: 14px solid var(--ink); /* the plank */
+  border-bottom: 14px solid var(--ink);
 }
 
-/* Bookend at the end of the shelf */
 .shelf::after {
   content: "";
   width: 0.6rem;
@@ -1151,8 +1078,6 @@ address {
   background: var(--ink);
 }
 
-/* A spine: a link with sideways text. Each one sets its own colour and size
-   in its style attribute (--spine, --spine-text, --h, --w). */
 .spine {
   display: flex;
   align-items: center;
@@ -1160,20 +1085,17 @@ address {
   width: var(--w, 2.6rem);
   height: var(--h, 14rem);
   padding: 3px 0 0.6rem;
-  writing-mode: vertical-rl; /* text runs top to bottom, like a real spine */
+  writing-mode: vertical-rl;
   border-radius: 3px 3px 0 0;
   background: var(--spine);
   color: var(--spine-text);
   font-weight: 700;
   font-size: 0.875rem;
   text-decoration: none;
-  /* dark and light edges make it look rounded */
   box-shadow: inset -4px 0 0 rgb(0 0 0 / 0.18), inset 3px 0 0 rgb(255 255 255 / 0.2);
   transition: transform 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
 }
 
-/* Spine art: a small crop of the book's own cover, like the little
-   picture at the top of a real manga spine */
 .spine img {
   flex: none;
   width: calc(100% - 6px);
@@ -1183,7 +1105,6 @@ address {
   border-radius: 2px;
 }
 
-/* Volume number: pushed to the bottom, digits kept upright */
 .spine span {
   margin-top: auto;
   font-family: var(--font-display);
@@ -1192,7 +1113,6 @@ address {
   text-combine-upright: all;
 }
 
-/* Publisher mark at the foot of the spine */
 .spine small {
   padding-top: 0.3rem;
   border-top: 1px solid;
@@ -1202,9 +1122,6 @@ address {
   letter-spacing: 0.05em;
 }
 
-/* A book facing out, with a yellow price sticker. Its height comes from
-   --h like the spines, so a volume facing out stands as tall as the rest
-   of its series; the width follows from the cover's 2:3 shape. */
 .shelf-cover {
   position: relative;
   display: block;
@@ -1238,14 +1155,6 @@ address {
   transform: rotate(8deg);
 }
 
-/* The highlighted book: pulled up off the shelf with a pink glow.
-   This is CSS only, on purpose. The browser always knows where the pointer
-   and keyboard focus are, so a book can't stay lifted after the pointer
-   leaves, after clicking through and coming Back, or after a tap. main.js
-   only fills in the preview card; it never lifts or lowers books.
-   Pointer hover is limited to devices that can hover (mouse, trackpad), so
-   a tap on a phone doesn't leave a book stuck in the air. Keyboard focus
-   (Tab) lifts a book on every device. */
 @media (hover: hover) {
   .spine:hover,
   .shelf-cover:hover {
@@ -1260,7 +1169,6 @@ address {
     box-shadow: 0 0 0 3px var(--sakura), 0 18px 28px -8px rgb(255 143 177 / 0.9);
   }
 
-  /* While the mouse is on the shelf, the other books fade back a little */
   .shelf:hover .spine:not(:hover),
   .shelf:hover .shelf-cover:not(:hover) {
     opacity: 0.55;
@@ -1280,7 +1188,6 @@ address {
   box-shadow: 0 0 0 3px var(--sakura), 0 18px 28px -8px rgb(255 143 177 / 0.9);
 }
 
-/* Preview card: shows the highlighted book */
 .shelf-preview {
   display: grid;
   grid-template-columns: 8rem 1fr;
@@ -1291,21 +1198,14 @@ address {
   background: var(--blush);
 }
 
-/* The title and author always take up the same space (3 lines and 2 lines),
-   so the card never changes height and the shelf never jumps */
-/* The card must stay the same height whichever book it shows. The shelf
-   sits beside it, lined up along the bottom, so if the card grew (say for
-   a long title that wraps onto an extra line) the whole shelf would shift
-   down, and back up for the next book. So the title and author get a fixed
-   number of lines: enough for the longest titles we sell (JoJo's Bizarre
-   Adventure Part 7: Steel Ball Run takes 4), and anything longer is cut
-   off with "..." rather than stretching the card. */
+/* The card must stay one height whichever book it shows, or the shelf beside it shifts.
+   Title and author get fixed line counts (3 and 2). */
 .shelf-preview h3 {
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 4;
   line-clamp: 4;
-  height: 4.6em; /* 4 lines x line-height 1.15 */
+  height: 4.6em;
   overflow: hidden;
   margin-top: var(--space-xs);
 }
@@ -1315,7 +1215,7 @@ address {
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   line-clamp: 2;
-  height: 3.1em; /* 2 lines x line-height 1.55 */
+  height: 3.1em;
   overflow: hidden;
 }
 
@@ -1327,12 +1227,10 @@ address {
   white-space: nowrap;
 }
 
-
-/* ---------- 15. Dark mode ---------- */
 /* settings.js puts data-theme="dark" on <html>. The rest of this file only
    uses the colour tokens, so swapping them here repaints the whole site. */
 :root[data-theme="dark"] {
-  color-scheme: dark; /* dark scrollbars and form controls too */
+  color-scheme: dark;
   --ink: #f2f2f2;
   --paper: #121212;
   --blush: #2a1a21;
@@ -1379,12 +1277,6 @@ address {
   color: transparent;
 }
 
-
-/* ==========================================================
-   PAGE STYLES (manga, product, events, basket) go below this line
-   ========================================================== */
-
-/* ---------- Shared: page intro + breadcrumb ---------- */
 .page-head {
   padding-top: var(--space-l);
   margin-bottom: var(--space-m);
@@ -1405,7 +1297,6 @@ address {
   gap: 0.4rem;
 }
 
-/* A plain slash between crumbs, no arrows or middle dots */
 .breadcrumb li + li::before {
   content: "/";
   color: var(--line);
@@ -1431,8 +1322,6 @@ address {
   color: var(--muted);
 }
 
-
-/* ---------- Category page: filters sidebar ---------- */
 .category-layout {
   display: grid;
   grid-template-columns: 15rem 1fr;
@@ -1495,8 +1384,87 @@ address {
   justify-content: center;
 }
 
+.contact {
+  display: grid;
+  grid-template-columns: 1.4fr 1fr;
+  gap: var(--space-m);
+  align-items: start;
+}
 
-/* ---------- Category page: product grid + empty state ---------- */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-s);
+  padding: var(--space-l);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-l);
+  background: var(--paper);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+
+.field label {
+  font-weight: 700;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 0.75rem 1.25rem;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-m);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  transition: border-color 0.15s, background-color 0.15s;
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.field input:hover,
+.field select:hover,
+.field textarea:hover {
+  background: var(--blush);
+}
+
+.field [aria-invalid="true"] {
+  border-color: var(--berry);
+}
+
+.field-error {
+  margin: 0;
+  font-weight: 700;
+}
+
+.field-error:empty {
+  display: none;
+}
+
+.field-error::before {
+  content: "! ";
+  color: var(--berry);
+}
+
+.contact-form .btn {
+  align-self: flex-start;
+}
+
+.contact-thanks {
+  margin: 0;
+  font-weight: 700;
+}
+
+.contact-thanks:empty {
+  display: none;
+}
+
 .sort-row {
   display: flex;
   flex-wrap: wrap;
@@ -1529,8 +1497,6 @@ address {
   color: var(--muted);
 }
 
-
-/* ---------- Product page: hero, stock line, specs, accordion ---------- */
 .product-hero {
   display: grid;
   grid-template-columns: 22rem 1fr;
@@ -1557,7 +1523,6 @@ address {
   font-weight: 700;
 }
 
-/* A small dot standing in for "in stock", using the sun token, not a new colour */
 .stock-dot {
   width: 0.6rem;
   height: 0.6rem;
@@ -1586,7 +1551,6 @@ address {
   margin-top: var(--space-m);
 }
 
-/* Keep Sofia's note card-sized, a tilted full-width strip looks crooked */
 .product-hero .shelf-talker {
   max-width: 30rem;
 }
@@ -1641,8 +1605,6 @@ address {
   color: var(--muted);
 }
 
-
-/* ---------- Events page: featured event + event list ---------- */
 .event-featured {
   display: grid;
   grid-template-columns: 1.3fr 1fr;
@@ -1709,8 +1671,6 @@ address {
   font-size: 1.375rem;
 }
 
-
-/* ---------- Basket page: item rows + order summary ---------- */
 .basket-layout {
   display: grid;
   grid-template-columns: 1fr 20rem;
@@ -1844,18 +1804,15 @@ address {
   margin-top: var(--space-xs);
 }
 
-/* The "Popular right now" row inside the empty state reads like a normal shelf again */
 .basket-empty .section {
   text-align: left;
 }
 
-
-/* ==========================================================
-   RESPONSIVE
-   ========================================================== */
-
-/* ---------- Tablet: 960px and narrower ---------- */
 @media (max-width: 60rem) {
+  .contact {
+    grid-template-columns: 1fr;
+  }
+
   .header-main {
     flex-wrap: wrap;
   }
@@ -1864,7 +1821,6 @@ address {
     margin-right: auto;
   }
 
-  /* Search drops onto its own full-width row */
   .search {
     order: 5;
     flex-basis: 100%;
@@ -1884,7 +1840,6 @@ address {
     aspect-ratio: 4 / 3;
   }
 
-  /* Rows show about three and a half books, so it's clear they scroll */
   .product-row,
   .product-row-5,
   .product-row-4 {
@@ -1895,7 +1850,6 @@ address {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  /* Shelf: preview card moves under the shelf */
   .shelf-layout {
     grid-template-columns: minmax(0, 1fr);
   }
@@ -1937,7 +1891,6 @@ address {
     grid-column: span 3;
   }
 
-  /* Pages */
   .category-layout {
     grid-template-columns: 1fr;
   }
@@ -1960,15 +1913,20 @@ address {
   }
 }
 
-/* ---------- Mobile: 600px and narrower ---------- */
 @media (max-width: 37.5rem) {
+  .contact-form {
+    padding: var(--space-m);
+  }
+
+  .contact-form .btn {
+    align-self: stretch;
+    justify-content: center;
+  }
+
   .promo-hours {
     display: none;
   }
 
-  /* Phones get a fixed grid instead of wrapping: logo and dark mode on
-     top, then Menu on the left and Basket on the right, then the search
-     bar */
   .header-main {
     display: grid;
     grid-template-columns: 1fr auto;
@@ -2008,7 +1966,6 @@ address {
     font-size: 1.05rem;
   }
 
-  /* "Find us" is in the menu's footer links on phones, so hide it here */
   .header-link:not(.basket-link) {
     display: none;
   }
@@ -2017,10 +1974,6 @@ address {
     display: inline-flex;
   }
 
-  /* On phones the nav is a panel that slides in from the left over the
-     page, with the page dimmed behind it. main.js adds "is-open".
-     visibility keeps the closed menu out of the Tab order and away from
-     screen readers; it flips only after the closing slide has finished. */
   .site-nav {
     position: fixed;
     inset: 0 auto 0 0;
@@ -2107,7 +2060,6 @@ address {
     font-size: 1.15rem;
   }
 
-  /* The links slide in just behind the panel, one after another */
   .nav-list li {
     opacity: 0;
     transform: translateX(-1rem);
@@ -2137,7 +2089,7 @@ address {
   }
 
   .fan {
-    order: -1; /* books above the text */
+    order: -1;
     width: 80%;
     margin-inline: auto;
   }
@@ -2172,7 +2124,6 @@ address {
     grid-template-columns: 6rem 1fr;
   }
 
-  /* Each pick becomes a row: small book on the left, note on the right */
   .pick {
     display: grid;
     grid-template-columns: 7rem 1fr;
@@ -2205,7 +2156,6 @@ address {
     grid-column: span 2;
   }
 
-  /* Pages */
   .product-grid {
     grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
     gap: var(--space-m) var(--space-s);
@@ -2247,7 +2197,6 @@ address {
   }
 }
 
-/* ---------- Reduced motion: no lifting, sliding or zooming ---------- */
 @media (prefers-reduced-motion: reduce) {
   .book,
   .tile img,
