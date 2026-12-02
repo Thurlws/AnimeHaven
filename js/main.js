@@ -1,13 +1,5 @@
-// Anime Haven: the only JavaScript on the site.
-// Each numbered block is one feature. Blocks check that their elements
-// exist first, so the same file works on every page.
 
 
-// 1. Mobile menu
-// On phones the nav slides in over the page (the CSS does the animation).
-// The Menu button flips aria-expanded (so screen readers hear
-// "expanded/collapsed") and adds the class that opens it. The close button,
-// the dimmed backdrop, the Escape key and picking a link all close it.
 const menuButton = document.querySelector('.menu-toggle');
 const siteNav = document.getElementById('site-nav');
 
@@ -27,7 +19,7 @@ if (menuButton && siteNav) {
   function closeMenu() {
     if (!siteNav.classList.contains('is-open')) return;
     setMenu(false);
-    menuButton.focus(); // back to where the user was
+    menuButton.focus();
   }
 
   menuButton.addEventListener('click', function () {
@@ -55,17 +47,75 @@ const signupForm = document.querySelector('.signup');
 
 if (signupForm) {
   signupForm.addEventListener('submit', function (event) {
-    event.preventDefault(); // stop the page from reloading
+    event.preventDefault();
     signupForm.querySelector('.signup-thanks').textContent = 'Thanks! See you on Thursday.';
     signupForm.reset();
   });
 }
 
 
-// 3. Basket
-// The basket is saved in the browser with localStorage, so it's still there
-// on the next page. It's a list of items like:
-// { id: "frieren-01", title: "Frieren ...", price: 11.99, cover: "images/...", qty: 1 }
+// novalidate disables the browser's pop-ups; fields are checked here and messages shown under each field.
+// No server: a valid form shows a thank-you instead of sending.
+const contactForm = document.getElementById('contact-form');
+
+if (contactForm) {
+  const contactChecks = {
+    name: function (value) {
+      if (!value) return 'Please enter your full name.';
+      // shortcut: letters, spaces, hyphens, apostrophes and dots only; widen if a real name gets rejected
+      if (!/^[\p{L}][\p{L}\s'.-]*$/u.test(value)) return 'Names can only use letters, spaces, hyphens and apostrophes.';
+      if (value.split(/\s+/).length < 2) return 'Please enter your first and last name.';
+      return '';
+    },
+    email: function (value) {
+      if (!value) return 'Please enter your email address.';
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value)) return 'That doesn\'t look like an email address, like you@email.com.';
+      return '';
+    },
+    method: function (value) {
+      return value ? '' : 'Please choose how you\'d like us to reply.';
+    },
+    message: function (value) {
+      if (!value) return 'Please write a message.';
+      if (value.length < 10) return 'Please write at least 10 characters.';
+      return '';
+    }
+  };
+
+  function checkContactField(field) {
+    const error = contactChecks[field.name](field.value.trim());
+    document.getElementById(field.id + '-error').textContent = error;
+    field.setAttribute('aria-invalid', error ? 'true' : 'false');
+    return !error;
+  }
+
+  const contactFields = Array.from(contactForm.querySelectorAll('input, select, textarea'));
+  const contactThanks = contactForm.querySelector('.contact-thanks');
+
+  contactFields.forEach(function (field) {
+    field.addEventListener('blur', function () { checkContactField(field); });
+    field.addEventListener('input', function () {
+      if (field.getAttribute('aria-invalid') === 'true') checkContactField(field);
+    });
+  });
+
+  contactForm.addEventListener('submit', function (event) {
+    event.preventDefault();
+    contactThanks.textContent = '';
+    // Check every field (no early exit) so all the messages show at once
+    const firstBad = contactFields.filter(function (field) { return !checkContactField(field); })[0];
+    if (firstBad) {
+      firstBad.focus();
+      return;
+    }
+    contactThanks.textContent = 'Thanks! We\'ve got your message and will reply soon.';
+    contactForm.reset();
+    contactFields.forEach(function (field) { field.removeAttribute('aria-invalid'); });
+  });
+}
+
+
+// Basket items look like: { id: "frieren-01", title: "...", price: 11.99, cover: "images/...", qty: 1 }
 
 function getBasket() {
   try {
@@ -84,7 +134,6 @@ function saveBasket(basket) {
   showBasketCount(basket);
 }
 
-// Put the total number of items in the header's basket counter
 function showBasketCount(basket) {
   let total = 0;
   basket.forEach(function (item) {
@@ -97,8 +146,6 @@ function showBasketCount(basket) {
 
 showBasketCount(getBasket());
 
-// A small message that slides up from the bottom. role="status" means
-// screen readers read it out too.
 const toast = document.createElement('p');
 toast.className = 'toast';
 toast.setAttribute('role', 'status');
@@ -114,9 +161,6 @@ function showToast(message) {
   }, 2500);
 }
 
-// Every "Add to basket" button has class js-add and data-* attributes
-// describing the book. If it has data-qty-input, the amount comes from
-// that quantity box (product page); otherwise it's 1.
 function addToBasket(button) {
   let amount = 1;
   if (button.dataset.qtyInput) {
@@ -143,15 +187,12 @@ function addToBasket(button) {
   saveBasket(basket);
   showToast('Added ' + button.dataset.title + ' to your basket');
 
-  // Little "it worked" animation (drawn by the CSS): the button says
-  // "Added ✓" and the basket counter in the header bounces
   flashClass(button, 'is-added');
   document.querySelectorAll('.basket-count').forEach(function (counter) {
     flashClass(counter, 'is-bumped');
   });
 }
 
-// Add a class, then take it away again a moment later
 function flashClass(element, className) {
   element.classList.add(className);
   setTimeout(function () {
@@ -159,9 +200,6 @@ function flashClass(element, className) {
   }, 1200);
 }
 
-// One listener on the whole page catches clicks on any .js-add button,
-// including buttons added later by JavaScript (product page rows).
-// closest() finds the button even if the click landed on text inside it.
 document.addEventListener('click', function (event) {
   const button = event.target.closest('.js-add');
   if (button) {
@@ -170,15 +208,12 @@ document.addEventListener('click', function (event) {
 });
 
 
-// 4. Homepage carousel
-// The slides are a sideways-scrolling row (CSS scroll-snap does the lining up).
-// The buttons scroll by one slide, and wrap round at either end.
 const slides = document.getElementById('slides');
 
 if (slides) {
   document.querySelectorAll('.carousel-btn').forEach(function (button) {
     button.addEventListener('click', function () {
-      const direction = Number(button.dataset.dir); // -1 = back, 1 = forward
+      const direction = Number(button.dataset.dir);
       const atStart = slides.scrollLeft < 5;
       const atEnd = slides.scrollLeft + slides.clientWidth > slides.scrollWidth - 5;
 
@@ -194,18 +229,12 @@ if (slides) {
 }
 
 
-// 5. Category page (manga.html)
-// Shows the manga, or with ?cat= the figures, Blu-ray or merch. Also handles
-// the ?q= search coming from the header, and the sidebar filters + sort dropdown.
 const productGrid = document.getElementById('product-grid');
 
 if (productGrid) {
   const params = new URLSearchParams(window.location.search);
   const cat = params.get('cat');
 
-  // (a) Figures, Blu-ray and Merch use this same page: swap the manga in the
-  // grid for that category's products from BOOKS (books.js). After that the
-  // filters and sort below work on them exactly the same way.
   if (CATEGORIES[cat]) {
     const label = CATEGORIES[cat];
     productGrid.innerHTML = '';
@@ -216,10 +245,8 @@ if (productGrid) {
     document.title = label + ' | Anime Haven';
     document.getElementById('page-heading').textContent = label;
     document.getElementById('breadcrumb-current').textContent = label;
-    document.getElementById('format-filter').hidden = true; // deluxe editions are a manga thing
+    document.getElementById('format-filter').hidden = true;
 
-    // Genre doesn't mean much for a keychain or a tote bag, so these pages
-    // filter by series and product type instead
     const items = BOOKS.filter(function (item) { return item.category === cat; });
     const genreFilter = document.getElementById('genre-filter');
     genreFilter.hidden = true;
@@ -234,9 +261,8 @@ if (productGrid) {
   }
 
   const products = Array.from(productGrid.querySelectorAll('.product'));
-  const originalOrder = products.slice(); // "Featured" order, kept for the sort dropdown
+  const originalOrder = products.slice();
 
-  // (b) Read ?q= from the header search box
   const searchInput = document.getElementById('search');
   const query = (params.get('q') || '').toLowerCase();
   if (searchInput && params.get('q')) searchInput.value = params.get('q');
@@ -247,13 +273,11 @@ if (productGrid) {
   const maxPriceInput = document.getElementById('max-price');
   const maxPriceOutput = form.querySelector('output');
   const deluxeOnly = document.getElementById('format-deluxe');
-  // The homepage "See them all" link (manga.html?format=deluxe) ticks the box for you
   if (params.get('format') === 'deluxe') deluxeOnly.checked = true;
 
-  // The price slider goes up to the dearest product on the page
   const prices = products.map(function (product) { return Number(product.dataset.price); });
   maxPriceInput.max = Math.ceil(Math.max(...prices));
-  maxPriceInput.defaultValue = maxPriceInput.max; // where the Clear button puts it back
+  maxPriceInput.defaultValue = maxPriceInput.max;
   maxPriceInput.value = maxPriceInput.max;
 
   function matchesSearch(product) {
@@ -263,7 +287,6 @@ if (productGrid) {
     return title.includes(query) || author.includes(query);
   }
 
-  // (c) Filters: a product stays visible if it matches every active filter
   function applyFilters() {
     const checkedGenres = Array.from(form.querySelectorAll('input[name="genre"]:checked')).map(function (i) { return i.value; });
     const checkedStatus = Array.from(form.querySelectorAll('input[name="availability"]:checked')).map(function (i) { return i.value; });
@@ -303,7 +326,6 @@ if (productGrid) {
     form.reset();
   });
 
-  // (d) Sort: move the existing <li>s into a new order with appendChild
   document.getElementById('sort').addEventListener('change', function (event) {
     let sorted = originalOrder;
     const by = event.target.value;
@@ -318,9 +340,6 @@ if (productGrid) {
 }
 
 
-// 6. Basket page
-// Renders the basket from localStorage into the item list using the
-// <template>, and wires up quantity +/-, remove and the checkout button.
 const basketList = document.getElementById('basket-list');
 const basketTemplate = document.getElementById('basket-row');
 
@@ -366,7 +385,6 @@ if (basketList && basketTemplate) {
     document.getElementById('summary-total').textContent = '€' + subtotal.toFixed(2);
   }
 
-  // One listener on the list handles every row's +, - and Remove buttons
   basketList.addEventListener('click', function (event) {
     const button = event.target.closest('button');
     if (!button) return;
@@ -395,8 +413,8 @@ if (basketList && basketTemplate) {
     });
   }
 
-  // Adding one of the "Popular right now" books should refresh the list too.
-  // This page-wide listener is added after block 3's, so it runs after the book is saved.
+  // Refresh the list when a "Popular right now" book is added. Registered after the basket click
+  // listener, so it runs once the book is saved.
   document.addEventListener('click', function (event) {
     if (event.target.closest('.js-add')) {
       renderBasket();
@@ -407,8 +425,6 @@ if (basketList && basketTemplate) {
 }
 
 
-// 7. Save a spot (events page)
-// Each button names its own event with data-event, so one handler covers all of them.
 document.querySelectorAll('.reserve-btn').forEach(function (button) {
   button.addEventListener('click', function () {
     button.textContent = 'Spot saved, see you there';
@@ -417,12 +433,7 @@ document.querySelectorAll('.reserve-btn').forEach(function (button) {
 });
 
 
-// 8. Homepage shelf
-// Pointing at a book (mouse or keyboard) shows it in the preview card next
-// to the shelf. The details come from BOOKS (books.js). Lifting the book off
-// the shelf is done by the CSS alone (:hover and :focus-visible), so nothing
-// here can leave a book stuck in the air. The preview card keeps the last
-// book, so its buttons can still be clicked after the pointer moves over.
+// Lifting is CSS-only (:hover, :focus-visible), so a book can never get stuck in the air.
 const shelf = document.querySelector('.shelf');
 
 if (shelf) {
@@ -437,7 +448,6 @@ if (shelf) {
     document.getElementById('preview-price').textContent = '€' + book.price.toFixed(2);
     document.getElementById('preview-link').href = 'product.html?id=' + id;
 
-    // The add button reads these data-* attributes when clicked (block 3)
     const addButton = document.getElementById('preview-add');
     addButton.dataset.id = id;
     addButton.dataset.title = book.title;
@@ -452,10 +462,6 @@ if (shelf) {
 }
 
 
-// 9. Product page
-// product.html is one page for every product. It reads ?id= from the address
-// (product.html?id=dandadan-01) and fills itself in from BOOKS (books.js).
-// No id, or an unknown one, shows the first book (Frieren Vol. 1).
 const productPage = document.getElementById('product-page');
 
 if (productPage) {
@@ -475,7 +481,6 @@ if (productPage) {
   setText('product-price', '€' + book.price.toFixed(2));
   setText('product-description', book.description);
 
-  // Figures, Blu-ray and merch: breadcrumb goes back to their own category
   if (book.category) {
     const categoryLink = document.getElementById('breadcrumb-category');
     categoryLink.textContent = CATEGORIES[book.category];
@@ -483,7 +488,6 @@ if (productPage) {
     markNavLink(book.category);
   }
 
-  // The details list: books and other products need different facts
   const specs = book.category
     ? [['Maker', book.authors], ['Type', book.type], ['Size', book.size], ['Product code', book.code || 'Not listed'], ['Series', book.series]]
     : [['Publisher', book.publisher], ['Format', book.format || 'Paperback'], ['Pages', book.pages || 'Not listed'], ['ISBN', book.isbn], ['Series', book.series + ', volume ' + book.volume]];
@@ -513,16 +517,13 @@ if (productPage) {
   addButton.dataset.price = book.price;
   addButton.dataset.cover = cover;
 
-  // Sofia's note only shows for books she has written one for
   setText('product-note-text', book.note);
   document.getElementById('product-note').hidden = !book.note;
 
-  // Other volumes (and figures, Blu-rays, merch) of the same series
   fillRow('series-list', BOOKS.filter(function (b) {
     return b.series === book.series && b.id !== book.id;
   }));
 
-  // Up to 5 books that share a genre: one per series, never this book's series
   const alsoLike = [];
   BOOKS.forEach(function (b) {
     const sharesGenre = b.genres.some(function (g) { return book.genres.includes(g); });
@@ -535,8 +536,6 @@ if (productPage) {
 }
 
 
-// 10. Homepage "Deluxe editions" row
-// Every book with a format (deluxe, omnibus, hardcover) goes in this row.
 const deluxeList = document.getElementById('deluxe-list');
 
 if (deluxeList) {
@@ -548,7 +547,6 @@ if (deluxeList) {
 // These are function declarations, so the blocks above can already call them:
 // JavaScript reads every function declaration before it runs the file.
 
-// Move the pink "you are here" bar in the main nav to Figures, Blu-ray or Merch
 function markNavLink(cat) {
   document.querySelectorAll('.nav-list a[aria-current]').forEach(function (a) {
     a.removeAttribute('aria-current');
@@ -557,7 +555,6 @@ function markNavLink(cat) {
   if (navLink) navLink.setAttribute('aria-current', 'page');
 }
 
-// Books show their cover; figures, Blu-ray and merch show a product photo
 function imageFor(item) {
   if (item.category) {
     return 'images/products/' + item.id + '.jpg';
@@ -565,16 +562,12 @@ function imageFor(item) {
   return 'images/covers/' + item.id + '.jpg';
 }
 
-// Build one product card from the <template id="product-card"> on the page
-// The product type for the Type filter, without the details after the comma
-// ("Blu-ray + DVD, 2 discs" -> "Blu-ray + DVD")
+// Type filter value: the type without the details after the comma ("Blu-ray + DVD, 2 discs" -> "Blu-ray + DVD")
 function typeOf(item) {
   return item.type.split(',')[0];
 }
 
-// Builds a filter fieldset with one checkbox per distinct value, laid out
-// like the ones already in manga.html. Returns an empty, hidden fieldset
-// when there's only one value, since one checkbox wouldn't filter anything.
+// Returns an empty, hidden fieldset when there's only one value, since one checkbox wouldn't filter anything.
 function choiceFieldset(legendText, name, values) {
   const fieldset = document.createElement('fieldset');
   const legend = document.createElement('legend');
@@ -609,7 +602,6 @@ function productCard(b) {
   const bCover = imageFor(b);
   const bPreOrder = b.status === 'pre-order';
 
-  // The same data-* the category page filters and sorts by (block 5)
   li.dataset.genres = b.genres.join(' ');
   li.dataset.status = b.status;
   li.dataset.price = b.price;
@@ -646,7 +638,6 @@ function productCard(b) {
   return card;
 }
 
-// Fill a row with cards, or hide its whole section if there's nothing to show
 function fillRow(listId, books) {
   const list = document.getElementById(listId);
   list.innerHTML = '';

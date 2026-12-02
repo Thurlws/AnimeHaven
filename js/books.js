@@ -1,10 +1,5 @@
-// Everything the shop sells, in one list: books first, then figures, Blu-ray and merch.
-// product.html fills itself in from this list (product.html?id=frieren-01),
-// and the homepage shelf and Deluxe editions row read it too.
-// Books: covers live at images/covers/<id>.jpg. format is only set for deluxe,
-// omnibus and hardcover editions (the Deluxe editions row and filter use it).
-// Other products have a category, and their photo is images/products/<id>.jpg.
-// For them, authors is the maker, and type, size and code fill the details list.
+// Books: covers at images/covers/<id>.jpg; format is set only for deluxe, omnibus and hardcover editions.
+// Other products have a category and a photo at images/products/<id>.jpg; authors is the maker, and type, size and code fill the details list.
 const BOOKS = [
   {
     id: 'frieren-01',
@@ -578,7 +573,6 @@ const BOOKS = [
     description: "Johnny and Gyro are near the front of the pack and close to the next finish line when the attacks start again. When they finally work out why they keep being targeted, it turns out the Steel Ball Run was never really just a race."
   },
 
-  // ---------- Figures, Blu-ray and merch (photos in images/products/) ----------
   {
     id: 'nendoroid-frieren',
     category: 'figures',
@@ -869,7 +863,6 @@ const BOOKS = [
   }
 ];
 
-// The non-book categories, as they appear in manga.html?cat=... and their names
 const CATEGORIES = {
   figures: 'Figures',
   'blu-ray': 'Blu-ray',
